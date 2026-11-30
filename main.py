@@ -131,6 +131,14 @@ def main():
             parametros
         )
 
+    # 10. Registrar resultados del monitoreo en MLflow
+    registrar_monitoreo(
+        metricas_monitoreo,
+        drift,
+        alertas,
+        df_monitoreo
+    )
+
     print("\nProceso finalizado correctamente.")
 
 
