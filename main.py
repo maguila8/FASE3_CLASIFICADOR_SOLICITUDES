@@ -1,5 +1,6 @@
 
 import os
+import joblib
 
 from sklearn.model_selection import train_test_split
 
@@ -74,6 +75,16 @@ def main():
     modelo_seleccionado = modelos[
         "Regresion_Logistica"
     ].best_estimator_
+
+    # Exportar el modelo para utilizarlo en FastAPI
+    os.makedirs("modelo", exist_ok=True)
+
+    joblib.dump(
+        modelo_seleccionado,
+        "modelo/modelo_regresion_logistica.joblib"
+    )
+
+    print("Modelo exportado correctamente para la API.")
 
     df_monitoreo, metricas_monitoreo = monitorear_modelo(
         modelo_seleccionado,
