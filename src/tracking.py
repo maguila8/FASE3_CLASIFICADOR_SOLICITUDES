@@ -1,5 +1,5 @@
 
-# Funciones para registrar experimentos con MLflow
+# Funciones para registrar y versionar modelos con MLflow
 
 import mlflow
 import mlflow.sklearn
@@ -26,7 +26,8 @@ def registrar_modelo(
     parametros
 ):
     """
-    Registra parámetros, métricas y modelo en MLflow.
+    Registra parámetros, métricas y crea
+    una versión del modelo en MLflow.
     """
 
     with mlflow.start_run(run_name=nombre_modelo):
@@ -40,10 +41,14 @@ def registrar_modelo(
             if isinstance(valor, (int, float)):
                 mlflow.log_metric(metrica, valor)
 
-        # Registrar modelo
+        # Registrar y versionar el modelo
         mlflow.sklearn.log_model(
-            modelo,
-            artifact_path="modelo"
+            sk_model=modelo,
+            artifact_path="modelo",
+            registered_model_name=nombre_modelo
         )
 
         print("Modelo registrado:", nombre_modelo)
+        print("Versión guardada en Model Registry")
+
+
