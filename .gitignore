@@ -1,0 +1,21 @@
+
+# Entorno virtual
+venv/
+
+# Archivos temporales de Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Archivos de datos generados
+datos/
+resultados/
+monitoreo_mlflow.csv
+
+# MLflow: base de datos, experimentos y artefactos locales
+mlflow.db
+mlruns/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
