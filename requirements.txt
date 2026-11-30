@@ -1,9 +1,10 @@
+pandas==2.2.3
+numpy==2.4.6
+scikit-learn==1.6.1
+datasets==4.8.5
+mlflow==3.18.0
+pytest==8.4.2
 
-pandas
-numpy
-scikit-learn
-datasets
-mlflow
 matplotlib
 seaborn
 scipy
@@ -11,4 +12,3 @@ psutil
 joblib
 fastapi
 uvicorn
-pytest
