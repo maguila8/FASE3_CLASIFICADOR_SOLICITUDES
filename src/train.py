@@ -13,11 +13,14 @@ from sklearn.dummy import DummyClassifier
 
 def crear_modelo_base(X_train, y_train):
     """
-    Entrena un modelo base para comparar su desempeño
-    con los modelos de clasificación.
+    Entrena un modelo base utilizando TF-IDF
+    y la categoría más frecuente.
     """
 
-    modelo_base = DummyClassifier(strategy="most_frequent")
+    modelo_base = Pipeline([
+        ("tfidf", TfidfVectorizer()),
+        ("clasificador", DummyClassifier(strategy="most_frequent"))
+    ])
 
     modelo_base.fit(X_train, y_train)
 
