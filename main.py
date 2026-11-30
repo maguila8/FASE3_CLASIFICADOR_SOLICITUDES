@@ -11,7 +11,12 @@ from src.data import (
 
 from src.train import crear_modelo_base, entrenar_modelos
 from src.evaluate import comparar_modelos
-from src.tracking import configurar_mlflow, registrar_modelo
+
+from src.tracking import (
+    configurar_mlflow,
+    registrar_modelo,
+    registrar_monitoreo
+)
 
 from src.monitoring import (
     monitorear_modelo,
