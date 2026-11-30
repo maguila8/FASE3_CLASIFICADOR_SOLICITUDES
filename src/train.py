@@ -72,12 +72,12 @@ def entrenar_modelos(X_train, y_train):
         ("clasificador", MultinomialNB())
     ])
 
-    # Definir los parámetros para Naive Bayes
+    # Definir los parámetros utilizados para Naive Bayes
     parametros_nb = {
-        "tfidf__ngram_range": [(1, 1), (1, 2)],
-        "clasificador__alpha": [0.1, 0.5, 1.0]
+        "tfidf__ngram_range": [(1, 1)],
+        "clasificador__alpha": [0.5]
     }
-
+    
     # Buscar la mejor combinación de parámetros
     busqueda_nb = GridSearchCV(
         pipeline_nb,
