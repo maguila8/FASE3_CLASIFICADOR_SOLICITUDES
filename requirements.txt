@@ -11,3 +11,4 @@ psutil
 joblib
 fastapi
 uvicorn
+pytest
