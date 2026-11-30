@@ -1,0 +1,13 @@
+
+pandas
+numpy
+scikit-learn
+datasets
+mlflow
+matplotlib
+seaborn
+scipy
+psutil
+joblib
+fastapi
+uvicorn
